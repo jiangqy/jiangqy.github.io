@@ -3,20 +3,28 @@ title: "Publications"
 layout: gridlay
 sitemap: false
 permalink: /publications/
-usemathjax : true
+usemathjax: true
 journals: [TIP, TPAMI, FCS]
 ---
 
 # Publications
 
 <div id="pub-filters" markdown="0" hidden>
-  <label>Search <input type="search" placeholder="Title, author, venue, year…" /></label>
+  <label>
+    Search
+    <input
+      type="search"
+      placeholder="Title, author, venue, year…"
+    />
+  </label>
+
   <div role="group" aria-label="Type" data-key="type">
     <strong>Type</strong>
     <button type="button" value="" aria-pressed="true">All</button>
     <button type="button" value="conference" aria-pressed="false">Conference</button>
     <button type="button" value="journal" aria-pressed="false">Journal</button>
   </div>
+
   <div role="group" aria-label="Topic" data-key="topic">
     <strong>Topic</strong>
     <button type="button" value="" aria-pressed="true">All</button>
@@ -24,76 +32,189 @@ journals: [TIP, TPAMI, FCS]
     <button type="button" value="efficient" aria-pressed="false">Efficient ML</button>
     <button type="button" value="open" aria-pressed="false">Open Env ML</button>
   </div>
+
   <span role="status"></span>
 </div>
+
 <script defer src="{{ '/js/publications.js' | relative_url }}"></script>
 
-<!-- &#9835;: Equal contribution. &#9768;: Corresponding author. -->
-
-
-{% assign papers = site.collections | where: "label", "publications" | first %}
-{% assign resource_names = papers.files | map: "name" %}
+<div id="publication-list" markdown="0">
 {% for publi in site.publications reversed %}
+{% unless publi.arxiv == true %}
 
-  {% if publi.arxiv == true %}{% else %}
+{% assign asset_dir = publi.asset_dir | default: "/publications/" | strip %}
+{% assign last_character = asset_dir | slice: -1, 1 %}
+{% unless last_character == "/" %}
+{% assign asset_dir = asset_dir | append: "/" %}
+{% endunless %}
 
-  {% assign pdfpresent = false %}
-  {% if publi.pdf %}
-    {% assign pdfpresent = true %}
-    {% assign pdffile = publi.pdf  | append: ".pdf" %}
-  {% endif %}
+{% assign entry_id = "publication-" | append: forloop.index %}
+{% assign abstract_id = entry_id | append: "-abstract" %}
+{% assign bib_id = entry_id | append: "-bib" %}
 
-  {% assign bibpresent = false %}
-  {% assign bib_name = publi.pdf | append: ".txt" %}
-  {% if publi.pdf and resource_names contains bib_name %}
-    {% assign bib_url = "/publications/" | append: bib_name %}
-    {% assign bibpresent = true %}
-  {% endif %}
+{% if publi.pdf %}
+{% assign pdf_path = asset_dir | append: publi.pdf | append: ".pdf" %}
+{% assign pdf_url = pdf_path | relative_url %}
+{% endif %}
 
+{% assign bibpresent = false %}
+{% if publi.pdf %}
+{% assign bib_path = asset_dir | append: publi.pdf | append: ".txt" %}
+{% assign bib_file = site.static_files | where: "path", bib_path | first %}
+{% if bib_file %}
+{% assign bibpresent = true %}
+{% assign bib_url = bib_path | relative_url %}
+{% endif %}
+{% endif %}
 
-  {% assign category = "conference" %}
-  {% if page.journals contains publi.display_short %}
-    {% assign category = "journal" %}
-  {% endif %}
-  <div class="well-sm publication-entry" data-type="{{ category }}" data-topic="{{ publi.topics | join: ' ' }}"
-       data-search="{{ publi.title | escape }} {{ publi.authors | strip_html | escape }} {{ publi.display | escape }} {{ publi.display_short | escape }} {{ publi.year }}">
+{% assign category = "conference" %}
+{% if page.journals contains publi.display_short %}
+{% assign category = "journal" %}
+{% endif %}
+
+<div
+  class="well-sm publication-entry"
+  data-type="{{ category }}"
+  data-topic="{{ publi.topics | join: ' ' | escape }}"
+  data-search="{{ publi.title | escape }} {{ publi.authors | strip_html | escape }} {{ publi.display | escape }} {{ publi.display_short | escape }} {{ publi.year }}"
+>
   <ul class="flex-container">
-  <li class="flex-item1">
-    {% if publi.image %}
-     <img src="{{ site.url }}{{ site.baseurl }}/publications/{{ publi.image }}" class="img-responsive"/>
-    {% endif %}
-  </li>
-  <li class="flex-item2">
-    <!-- <strong>{{ publi.title }}</strong>. {% if publi.pdf %}[<a href="{{ pdffile }}" target="_blank">pdf</a>]{% endif %}{% if publi.github %}[<a href="{{ publi.github }}" target="_blank">github</a>]{% endif %}<br/> -->
-    <strong>{{ publi.title }}</strong>. {% if publi.pdf %}[<a href="{{ pdffile }}" target="_blank">pdf</a>]{% endif %}{% if publi.supplementary %}[<a href="{{ publi.supplementary }}" target="_blank">supp</a>]{% endif %}{% if publi.github %}[<a href="{{ publi.github }}" target="_blank">github</a>]{% endif %}{% if publi.project %}[<a href="{{ publi.project }}" target="_blank">project</a>]{% endif %}{% if publi.poster %}[<a href="{{ publi.poster }}" target="_blank">poster</a>]{% endif %}{% if publi.video %}[<a href="{{ publi.video }}" target="_blank">video</a>]{% endif %}{% if publi.slide %}[<a href="{{ publi.slide }}" target="_blank">slide</a>]{% endif %}{% if publi.declaration %}[<a href="{{ publi.declaration }}" target="_blank">declaration</a>]{% endif %}<br/>
-    {{ publi.authors }}<br/>
-    <em>{{ publi.display }} ({{ publi.display_short }}).</em>
-    {% if publi.type %}
-    <strong><em>{{ publi.type }}.</em> </strong>
-    {% endif %}
-    {{ publi.year }}<br/>
-    {% if publi.abstract %} <a data-bs-toggle="collapse" href="#{{publi.pdf}}"  class="btn-abstract" style="text-decoration:none; color:#ebebeb; hover:#ebebeb;" role="button" aria-expanded="false" aria-controls="{{publi.pdf}}">ABSTRACT</a> {% endif %}
-    {% if bibpresent %}<a data-bs-toggle="collapse" href="#{{publi.pdf}}2" class="btn-bib" style="text-decoration:none; color:#ebebeb;" role="button" aria-expanded="false" aria-controls="{{publi.pdf}}2">BIB</a>{% else %}<button type="button" class="btn-bib" disabled>BIB</button>{% endif %}
-    <!-- {% if pdfpresent == true %}<a href="{{ pdffile }}" target="_blank"><button class="btn-pdf">PDF</button></a>{% endif %} -->
-    <!-- {% if publi.arxiv %}<a href="https://arxiv.org/abs/{{ publi.arxiv }}" target="_blank"><button class="btn-arxiv">ARXIV</button></a> {% endif %} -->
-    <!-- {% if publi.github %}<a href="{{ publi.github }}" target="_blank"><button class="btn-code">github</button></a> {% endif %} -->
+    <li class="flex-item1">
+      {% if publi.image %}
+      {% assign image_path = asset_dir | append: publi.image %}
+      <img
+        src="{{ image_path | relative_url }}"
+        alt="{{ publi.title | escape }}"
+        class="img-responsive"
+        loading="lazy"
+      />
+      {% endif %}
+    </li>
 
-  {% if publi.abstract %}
-  <div class="collapse" id="{{publi.pdf}}"><div class="well-abstract">
-   {{publi.abstract}}
-  </div></div>
-  {% endif %}
+    <li class="flex-item2">
+      <strong>{{ publi.title }}</strong>.
 
-  {% if bibpresent == true %}
-  <div class="collapse" id="{{publi.pdf}}2"><div class="well-bib">
-   <iframe src='{{ bib_url | relative_url }}' scrolling="yes" width="100%" height="210" frameborder="0"></iframe>
-  </div></div>
-  {% endif %}
+      {% if publi.pdf %}
+      [<a href="{{ pdf_url }}" target="_blank" rel="noopener">pdf</a>]
+      {% endif %}
 
-  </li>
+      {% assign code_url = publi.github | default: publi.code %}
+      {% if code_url %}
+      [<a href="{{ code_url }}" target="_blank" rel="noopener">github</a>]
+      {% endif %}
+
+      {% if publi.project %}
+      [<a href="{{ publi.project }}" target="_blank" rel="noopener">project</a>]
+      {% endif %}
+
+      {% if publi.doi %}
+      {% assign doi_prefix = publi.doi | slice: 0, 4 %}
+      [<a
+        href="{% if doi_prefix == 'http' %}{{ publi.doi }}{% else %}https://doi.org/{{ publi.doi }}{% endif %}"
+        target="_blank"
+        rel="noopener"
+      >doi</a>]
+      {% endif %}
+
+      {% if publi.arxiv and publi.arxiv != true %}
+      {% assign arxiv_prefix = publi.arxiv | slice: 0, 4 %}
+      [<a
+        href="{% if arxiv_prefix == 'http' %}{{ publi.arxiv }}{% else %}https://arxiv.org/abs/{{ publi.arxiv }}{% endif %}"
+        target="_blank"
+        rel="noopener"
+      >arxiv</a>]
+      {% endif %}
+
+      {% assign resource_names = "supplementary,suppmat,poster,video,slide,declaration" | split: "," %}
+      {% assign resource_labels = "supp,supp,poster,video,slide,declaration" | split: "," %}
+
+      {% for resource in resource_names %}
+      {% assign resource_link = publi[resource] %}
+      {% if resource_link and resource_link != empty %}
+      {% assign resource_prefix = resource_link | slice: 0, 4 %}
+      {% assign resource_first = resource_link | slice: 0, 1 %}
+      {% assign resource_label = resource_labels[forloop.index0] %}
+
+      {% if resource_prefix == "http" %}
+      {% assign resource_url = resource_link %}
+      {% elsif resource_first == "/" %}
+      {% assign resource_url = resource_link | relative_url %}
+      {% else %}
+      {% assign resource_path = asset_dir | append: resource_link %}
+      {% assign resource_url = resource_path | relative_url %}
+      {% endif %}
+
+      [<a href="{{ resource_url }}" target="_blank" rel="noopener">{{ resource_label }}</a>]
+      {% endif %}
+      {% endfor %}
+
+      <br/>
+
+      {{ publi.authors }}<br/>
+
+      <em>
+        {{ publi.display }}
+        {% if publi.display_short %} ({{ publi.display_short }}){% endif %}.
+      </em>
+
+      {% if publi.type %}
+      <strong><em>{{ publi.type }}.</em></strong>
+      {% endif %}
+
+      {{ publi.year }}<br/>
+
+      {% if publi.abstract %}
+      <a
+        data-bs-toggle="collapse"
+        href="#{{ abstract_id }}"
+        class="btn-abstract"
+        style="text-decoration:none; color:#ebebeb;"
+        role="button"
+        aria-expanded="false"
+        aria-controls="{{ abstract_id }}"
+      >ABSTRACT</a>
+      {% endif %}
+
+      {% if bibpresent %}
+      <a
+        data-bs-toggle="collapse"
+        href="#{{ bib_id }}"
+        class="btn-bib"
+        style="text-decoration:none; color:#ebebeb;"
+        role="button"
+        aria-expanded="false"
+        aria-controls="{{ bib_id }}"
+      >BIB</a>
+      {% else %}
+      <button type="button" class="btn-bib" disabled>BIB</button>
+      {% endif %}
+
+      {% if publi.abstract %}
+      <div class="collapse" id="{{ abstract_id }}">
+        <div class="well-abstract">
+          {{ publi.abstract | markdownify }}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if bibpresent %}
+      <div class="collapse" id="{{ bib_id }}">
+        <div class="well-bib">
+          <iframe
+            src="{{ bib_url }}"
+            title="BibTeX for {{ publi.title | escape }}"
+            scrolling="yes"
+            width="100%"
+            height="210"
+            frameborder="0"
+          ></iframe>
+        </div>
+      </div>
+      {% endif %}
+    </li>
   </ul>
-  </div>
-  {% endif %}
+</div>
+
+{% endunless %}
 {% endfor %}
-
-
+</div>

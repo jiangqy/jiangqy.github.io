@@ -1,41 +1,111 @@
 ---
 layout: gridlay
 ---
-{% assign pdfpresent = false %}
+
+{% assign asset_dir = page.asset_dir | default: "/publications/" %}
+
 {% if page.pdf %}
-  {% assign pdfpresent = true %}
-  {% assign pdffile = page.pdf  | append: ".pdf" %}
+{% assign pdf_path = asset_dir | append: page.pdf | append: ".pdf" %}
+{% assign pdf_url = pdf_path | relative_url %}
+
+{% assign bib_path = asset_dir | append: page.pdf | append: ".txt" %}
+{% assign bib_file = site.static_files | where: "path", bib_path | first %}
 {% endif %}
 
-<h1> {{ page.title }} </h1>
+<h1>{{ page.title }}</h1>
+
 <div class="rowl1">
-    <div style="float: left">
-      <img src="{{ site.url }}{{ site.baseurl }}/publications/{{ page.image }}" class="img-responsive" style="border-radius: 5px; width: 280px;" />
-      <div style="max-width: 280px">
-        {% if pdfpresent == true %}<a href="{{ pdffile }}" target="_blank"><button class="btn-pdf">PDF</button></a>{% endif %}
-        {% if page.doi %}<a href="http://doi.org/{{ page.doi }}" target="_blank"><button class="btn-doi">DOI</button></a> {% endif %}
-        {% if page.arxiv %}<a href="https://arxiv.org/abs/{{ page.arxiv }}" target="_blank"><button class="btn-arxiv">ARXIV</button></a> {% endif %}
-        {% if page.code %}<a href="{{ page.code }}" target="_blank"><button class="btn-code">CODE</button></a> {% endif %}
-        {% if page.suppmat %}<a href="{{ page.suppmat }}" target="_blank"><button class="btn-suppmat">SUPPLEMENT</button></a> {% endif %}
-      </div>
-    </div>
-    <h4>{{ page.authors }}</h4>
-    <h5><em>{{ page.display }}</em>{% if page.year %} ({{page.year}}){% endif %}</h5>
-    {% if page.abstract %}
-      <a class="btn-abstract" style="text-decoration:none; color:#ebebeb; hover:#ebebeb; pointer-events: none;" role="button">ABSTRACT</a> {{ page.abstract }}
+  <div style="float: left; margin-right: 15px;">
+    {% if page.image %}
+    {% assign image_path = asset_dir | append: page.image %}
+    <img src="{{ image_path | relative_url }}" alt="{{ page.title | escape }}" class="img-responsive"
+      style="border-radius: 5px; width: 280px;" />
     {% endif %}
 
-    {% assign contentwords = page.content | number_of_words %}
-    {% if contentwords > 0 %}
-      <p></p><strong>Description</strong>
-      {{ page.content | markdownify }}
-    {% endif %}
+    <div style="max-width: 280px;">
+      {% if page.pdf %}
+      <a class="btn-pdf" href="{{ pdf_url }}" target="_blank" rel="noopener">
+        PDF
+      </a>
+      {% endif %}
 
-    <div class="well-bib">
-     <iframe src='{{site.url}}{{site.baseurl}}/publications/{{page.pdf}}.txt' scrolling="yes" width="100%" height="210" frameborder="0"></iframe>
+      {% if page.doi %}
+      {% assign doi_prefix = page.doi | slice: 0, 4 %}
+      <a class="btn-doi"
+        href="{% if doi_prefix == 'http' %}{{ page.doi }}{% else %}https://doi.org/{{ page.doi }}{% endif %}"
+        target="_blank" rel="noopener">DOI</a>
+      {% endif %}
+
+      {% if page.arxiv and page.arxiv != true %}
+      {% assign arxiv_prefix = page.arxiv | slice: 0, 4 %}
+      <a class="btn-arxiv"
+        href="{% if arxiv_prefix == 'http' %}{{ page.arxiv }}{% else %}https://arxiv.org/abs/{{ page.arxiv }}{% endif %}"
+        target="_blank" rel="noopener">ARXIV</a>
+      {% endif %}
+
+      {% assign code_url = page.github | default: page.code %}
+      {% if code_url %}
+      <a class="btn-code" href="{{ code_url }}" target="_blank" rel="noopener">
+        CODE
+      </a>
+      {% endif %}
+
+      {% assign supplement = page.supplementary | default: page.suppmat %}
+      {% if supplement %}
+      {% assign supplement_prefix = supplement | slice: 0, 4 %}
+      {% assign supplement_first = supplement | slice: 0, 1 %}
+
+      {% if supplement_prefix == "http" %}
+      {% assign supplement_url = supplement %}
+      {% elsif supplement_first == "/" %}
+      {% assign supplement_url = supplement | relative_url %}
+      {% else %}
+      {% assign supplement_path = asset_dir | append: supplement %}
+      {% assign supplement_url = supplement_path | relative_url %}
+      {% endif %}
+
+      <a class="btn-suppmat" href="{{ supplement_url }}" target="_blank" rel="noopener">SUPPLEMENT</a>
+      {% endif %}
     </div>
+  </div>
 
-    {% if page.pdf %}
-      <object data="{{ pdffile }}#view=FitH" width="100%" height="700" type="application/pdf"></object>
-    {% endif %} 
+  <h4>{{ page.authors }}</h4>
+
+  <h5>
+    <em>{{ page.display }}</em>
+    {% if page.year %} ({{ page.year }}){% endif %}
+  </h5>
+
+  {% if page.abstract %}
+  <div>
+    <strong>ABSTRACT</strong>
+    {{ page.abstract | markdownify }}
+  </div>
+  {% endif %}
+
+  {% assign contentwords = page.content | number_of_words %}
+  {% if contentwords > 0 %}
+  <strong>Description</strong>
+  {{ content }}
+  {% endif %}
+
+  <div style="clear: both;"></div>
+
+  {% if bib_file %}
+  {% assign bib_url = bib_path | relative_url %}
+  <div class="well-bib">
+    <iframe src="{{ bib_url }}" title="BibTeX citation" scrolling="yes" width="100%" height="210"
+      frameborder="0"></iframe>
+  </div>
+  {% endif %}
+
+  {% if page.pdf %}
+  <object data="{{ pdf_url }}#view=FitH" width="100%" height="700" type="application/pdf">
+    <p>
+      <a href="{{ pdf_url }}" target="_blank" rel="noopener">
+        Open PDF
+      </a>
+    </p>
+  </object>
+  {% endif %}
 </div>
