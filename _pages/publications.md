@@ -4,24 +4,35 @@ layout: gridlay
 sitemap: false
 permalink: /publications/
 usemathjax : true
+journals: [TIP, TPAMI, FCS]
 ---
 
 # Publications
 
-{% assign yeartest = true %}
-{% for publi in site.publications %}
-  {% if publi.year %}{% else %}
-   {% assign yeartest = false %}
-  {% endif %}
-{% endfor %}
+<div id="pub-filters" markdown="0" hidden>
+  <label>Search <input type="search" placeholder="Title, author, venue, year…" /></label>
+  <div role="group" aria-label="Type" data-key="type">
+    <strong>Type</strong>
+    <button type="button" value="" aria-pressed="true">All</button>
+    <button type="button" value="conference" aria-pressed="false">Conference</button>
+    <button type="button" value="journal" aria-pressed="false">Journal</button>
+  </div>
+  <div role="group" aria-label="Topic" data-key="topic">
+    <strong>Topic</strong>
+    <button type="button" value="" aria-pressed="true">All</button>
+    <button type="button" value="multimodal" aria-pressed="false">Multimodal Learning</button>
+    <button type="button" value="efficient" aria-pressed="false">Efficient ML</button>
+    <button type="button" value="open" aria-pressed="false">Open Env ML</button>
+  </div>
+  <span role="status"></span>
+</div>
+<script defer src="{{ '/js/publications.js' | relative_url }}"></script>
 
-## Published Papers
-
-&#9835;: Equal contribution.
-
-&#9768;: Corresponding author.
+<!-- &#9835;: Equal contribution. &#9768;: Corresponding author. -->
 
 
+{% assign papers = site.collections | where: "label", "publications" | first %}
+{% assign resource_names = papers.files | map: "name" %}
 {% for publi in site.publications reversed %}
 
   {% if publi.arxiv == true %}{% else %}
@@ -33,17 +44,19 @@ usemathjax : true
   {% endif %}
 
   {% assign bibpresent = false %}
-  {% if publi.pdf %}
+  {% assign bib_name = publi.pdf | append: ".txt" %}
+  {% if publi.pdf and resource_names contains bib_name %}
+    {% assign bib_url = "/publications/" | append: bib_name %}
     {% assign bibpresent = true %}
-    {% assign bibfile = publi.pdf  | append: ".txt" %}
   {% endif %}
 
-  {% assign learning2hash = false %}
-  {% if publi.learning2hash == true %}
-    {% assign learning2hash = true %}
-  {% endif %}
 
-  <div class="well-sm publication-entry">
+  {% assign category = "conference" %}
+  {% if page.journals contains publi.display_short %}
+    {% assign category = "journal" %}
+  {% endif %}
+  <div class="well-sm publication-entry" data-type="{{ category }}" data-topic="{{ publi.topics | join: ' ' }}"
+       data-search="{{ publi.title | escape }} {{ publi.authors | strip_html | escape }} {{ publi.display | escape }} {{ publi.display_short | escape }} {{ publi.year }}">
   <ul class="flex-container">
   <li class="flex-item1">
     {% if publi.image %}
@@ -60,14 +73,7 @@ usemathjax : true
     {% endif %}
     {{ publi.year }}<br/>
     {% if publi.abstract %} <a data-bs-toggle="collapse" href="#{{publi.pdf}}"  class="btn-abstract" style="text-decoration:none; color:#ebebeb; hover:#ebebeb;" role="button" aria-expanded="false" aria-controls="{{publi.pdf}}">ABSTRACT</a> {% endif %}
-    {% if bibpresent == true %} <a data-bs-toggle="collapse" href="#{{publi.pdf}}2"  class="btn-bib" style="text-decoration:none; color:#ebebeb; hover:#ebebeb;" role="button" aria-expanded="false" aria-controls="{{publi.pdf}}2">BIB</a> {% endif %}
-    {% if publi.learning2hash == true %} <a class="btn-l2h" style="text-decoration:none; color:#ebebeb; hover:#ebebeb;" role="button" aria-expanded="false" aria-controls="{{publi.pdf}}2">Learning2Hash</a> {% endif %}
-    {% if publi.ood == true %} <a class="btn-ood" style="text-decoration:none; color:#ebebeb; hover:#ebebeb;" role="button" aria-expanded="false" aria-controls="{{publi.pdf}}2">OOD</a> {% endif %}
-    {% if publi.ndvr == true %} <a class="btn-ndvr" style="text-decoration:none; color:#ebebeb; hover:#ebebeb;" role="button" aria-expanded="false" aria-controls="{{publi.pdf}}2">Near-Duplicated Video Retrieval</a> {% endif %}
-    {% if publi.ossl == true %} <a class="btn-ossl" style="text-decoration:none; color:#ebebeb; hover:#ebebeb;" role="button" aria-expanded="false" aria-controls="{{publi.pdf}}2">OSSL</a> {% endif %}
-    {% if publi.fine_grained_retrieval == true %} <a class="btn-fgr" style="text-decoration:none; color:#ebebeb; hover:#ebebeb;" role="button" aria-expanded="false" aria-controls="{{publi.pdf}}2">Fine-Grained Image Retrieval</a> {% endif %}
-    {% if publi.cross_modal_retrieval == true %} <a class="btn-cmr" style="text-decoration:none; color:#ebebeb; hover:#ebebeb;" role="button" aria-expanded="false" aria-controls="{{publi.pdf}}2">Cross-Modal Retrieval</a> {% endif %}
-    {% if publi.multimodal == true %} <a class="btn-mml" style="text-decoration:none; color:#ebebeb; hover:#ebebeb;" role="button" aria-expanded="false" aria-controls="{{publi.pdf}}2">Multimodal Learning</a> {% endif %}
+    {% if bibpresent %}<a data-bs-toggle="collapse" href="#{{publi.pdf}}2" class="btn-bib" style="text-decoration:none; color:#ebebeb;" role="button" aria-expanded="false" aria-controls="{{publi.pdf}}2">BIB</a>{% else %}<button type="button" class="btn-bib" disabled>BIB</button>{% endif %}
     <!-- {% if pdfpresent == true %}<a href="{{ pdffile }}" target="_blank"><button class="btn-pdf">PDF</button></a>{% endif %} -->
     <!-- {% if publi.arxiv %}<a href="https://arxiv.org/abs/{{ publi.arxiv }}" target="_blank"><button class="btn-arxiv">ARXIV</button></a> {% endif %} -->
     <!-- {% if publi.github %}<a href="{{ publi.github }}" target="_blank"><button class="btn-code">github</button></a> {% endif %} -->
@@ -80,7 +86,7 @@ usemathjax : true
 
   {% if bibpresent == true %}
   <div class="collapse" id="{{publi.pdf}}2"><div class="well-bib">
-   <iframe src='{{site.url}}{{site.baseurl}}/publications/{{publi.pdf}}.txt' scrolling="yes" width="100%" height="210" frameborder="0"></iframe>
+   <iframe src='{{ bib_url | relative_url }}' scrolling="yes" width="100%" height="210" frameborder="0"></iframe>
   </div></div>
   {% endif %}
 
@@ -91,22 +97,3 @@ usemathjax : true
 {% endfor %}
 
 
-
-<!-- ## Pre-Print
-{% for publi in site.publications %}
-  {% if publi.arxiv == true %}
-  <div class="well-sm publication-entry">
-  <ul class="flex-container">
-  <li class="flex-item1">
-    {% if publi.image %}
-    <img src="{{ site.url }}{{ site.baseurl }}/publications/{{ publi.image }}" class="img-responsive"/>
-    {% endif %}
-  </li>
-  <li class="flex-item2">
-    <strong>{{ publi.title }}</strong>. [<a href="{{ publi.link }}" target="_blank">paper link</a>]<br/>
-    {{ publi.authors }}<br/>
-  </li>
-  </ul>
-  </div>
-  {% endif %}
-{% endfor %} -->

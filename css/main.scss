@@ -308,6 +308,60 @@ figcaption {
   width: 90%;
 }
 
+#pub-filters {
+  padding-bottom: 14px;
+  &:not([hidden]) { display: flex; }
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 12px;
+  line-height: 1.4;
+
+  label, [role="group"] {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    font-weight: 700;
+  }
+  label { flex: 1 0 175px; color: #245478; }
+  [data-key="type"] strong { color: #59418f; }
+  [data-key="topic"] strong { color: #126859; }
+  input, button {
+    padding: 4px 7px;
+    border: 1px solid #a4b5c3;
+    border-radius: 5px;
+    background: white;
+    color: #24394c;
+    font: inherit;
+    font-weight: 400;
+  }
+  input { flex: 1; min-width: 0; width: 0; }
+  button {
+    --ink: #475569;
+    color: var(--ink);
+    border-color: currentColor;
+    white-space: nowrap;
+  }
+  button[value="conference"] { --ink: #175ea3; }
+  button[value="journal"] { --ink: #71419b; }
+  button[value="open"] { --ink: #087064; }
+  button[value="multimodal"] { --ink: #964610; }
+  button[value="efficient"] { --ink: #a12f59; }
+  button:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+  button[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: white;
+  }
+  [role="status"] { flex-basis: 100%; }
+  [role="status"]:empty { display: none; }
+  @media (max-width: 600px) {
+    label { flex-basis: 100%; }
+    [role="group"] { flex-wrap: wrap; }
+  }
+}
+
 .publication-entry {
   padding-left: 0px;
   margin-left: -12px;

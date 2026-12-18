@@ -33,6 +33,8 @@ nav_pages:
 collections:
   publications:
     output: true
+    # Keep attachment URLs flat. File names must be unique across papers.
+    permalink: /publications/:name:output_ext
   notes:
     output: true
   gallery:
