@@ -7,11 +7,11 @@ usemathjax: true
 journals: [TIP, TPAMI, FCS]
 ---
 
-# Publications
+# <span lang="en" class="lang-en">Publications</span><span lang="zh-CN" class="lang-zh">学术论文</span> {#publications}
 
 <div id="pub-filters" markdown="0" hidden>
   <label>
-    Search
+    <span lang="en" class="lang-en">Search</span><span lang="zh-CN" class="lang-zh">搜索</span>
     <input
       type="search"
       placeholder="Title, author, venue, year…"
@@ -19,18 +19,18 @@ journals: [TIP, TPAMI, FCS]
   </label>
 
   <div role="group" aria-label="Type" data-key="type">
-    <strong>Type</strong>
-    <button type="button" value="" aria-pressed="true">All</button>
-    <button type="button" value="conference" aria-pressed="false">Conference</button>
-    <button type="button" value="journal" aria-pressed="false">Journal</button>
+    <strong><span lang="en" class="lang-en">Type</span><span lang="zh-CN" class="lang-zh">类型</span></strong>
+    <button type="button" value="" aria-pressed="true"><span lang="en" class="lang-en">All</span><span lang="zh-CN" class="lang-zh">全部</span></button>
+    <button type="button" value="conference" aria-pressed="false"><span lang="en" class="lang-en">Conference</span><span lang="zh-CN" class="lang-zh">会议</span></button>
+    <button type="button" value="journal" aria-pressed="false"><span lang="en" class="lang-en">Journal</span><span lang="zh-CN" class="lang-zh">期刊</span></button>
   </div>
 
   <div role="group" aria-label="Topic" data-key="topic">
-    <strong>Topic</strong>
-    <button type="button" value="" aria-pressed="true">All</button>
-    <button type="button" value="multimodal" aria-pressed="false">Multimodal Learning</button>
-    <button type="button" value="efficient" aria-pressed="false">Efficient ML</button>
-    <button type="button" value="open" aria-pressed="false">Open Env ML</button>
+    <strong><span lang="en" class="lang-en">Topic</span><span lang="zh-CN" class="lang-zh">研究方向</span></strong>
+    <button type="button" value="" aria-pressed="true"><span lang="en" class="lang-en">All</span><span lang="zh-CN" class="lang-zh">全部</span></button>
+    <button type="button" value="multimodal" aria-pressed="false"><span lang="en" class="lang-en">Multimodal Learning</span><span lang="zh-CN" class="lang-zh">多模态学习</span></button>
+    <button type="button" value="efficient" aria-pressed="false"><span lang="en" class="lang-en">Efficient ML</span><span lang="zh-CN" class="lang-zh">高效机器学习</span></button>
+    <button type="button" value="open" aria-pressed="false"><span lang="en" class="lang-en">Open Env ML</span><span lang="zh-CN" class="lang-zh">开放环境机器学习</span></button>
   </div>
 
   <span role="status"></span>
@@ -172,7 +172,7 @@ journals: [TIP, TPAMI, FCS]
         role="button"
         aria-expanded="false"
         aria-controls="{{ abstract_id }}"
-      >ABSTRACT</a>
+      ><span lang="en" class="lang-en">ABSTRACT</span><span lang="zh-CN" class="lang-zh">摘要</span></a>
       {% endif %}
 
       {% if bibpresent %}
@@ -184,9 +184,9 @@ journals: [TIP, TPAMI, FCS]
         role="button"
         aria-expanded="false"
         aria-controls="{{ bib_id }}"
-      >BIB</a>
+      ><span lang="en" class="lang-en">BIB</span><span lang="zh-CN" class="lang-zh">引用</span></a>
       {% else %}
-      <button type="button" class="btn-bib" disabled>BIB</button>
+      <button type="button" class="btn-bib" disabled><span lang="en" class="lang-en">BIB</span><span lang="zh-CN" class="lang-zh">引用</span></button>
       {% endif %}
 
       {% if publi.abstract %}

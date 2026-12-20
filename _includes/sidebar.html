@@ -2,7 +2,7 @@
 {% for member in site.data.person_info %}
 <div class="row sidebar-info">
   <a href="{{site.url}}{{site.baseurl}}/about"><img src="{{ site.url }}{{ site.baseurl }}/images/person/{{member.photo-small }}" class="img-responsive" /></a>
-  <center><h4>{{ member.name }} ({{member.zh_name}})</h4>
+  <center><h4><span lang="en" class="lang-en">{{ member.name }} ({{member.zh_name}})</span><span lang="zh-CN" class="lang-zh">{{ member.zh_name }}（Qing-Yuan Jiang）</span></h4>
 
    {% if member.website %}<a href="{{ member.website }}" target="_blank"><i class="fa fa-home fa-2x"></i></a> {% endif %}
    {% if member.email %}<a href="mailto:{{ member.email }}" target="_blank"><i class="fa fa-envelope-square fa-2x"></i></a> {% endif %}
@@ -11,44 +11,11 @@
    {% if member.github %} <a href="{{ member.github }}" target="_blank"><i class="fa fa-github-square fa-2x"></i></a> {% endif %}
   </center>
   <div style="overflow: hidden; padding-left: 13px; padding-right: 0px; padding-top: 5px; padding-bottom: 10px;">
-  {% if member.number_educ == 1 %}
-  {{ member.education1short }} </br>
-  {% endif %}
-
-  {% if member.number_educ == 2 %}
-  {{ member.education1short }} </br>
-  {{ member.education2short }} </br>
-  {% endif %}
-
-  {% if member.number_educ == 3 %}
-  {{ member.education1short }} </br>
-  {{ member.education2short }} </br>
-  {{ member.education3short }} </br>
-  {% endif %}
-
-  {% if member.number_educ == 4 %}
-  {{ member.education1short }} </br>
-  {{ member.education2short }} </br>
-  {{ member.education3short }} </br>
-  {{ member.education4short }} </br>
-  {% endif %}
-
-  {% if member.number_educ == 5 %}
-  {{ member.education1short }}</br>
-  {{ member.education2short }}</br>
-  {{ member.education3short }}</br>
-  {{ member.education4short }}</br>
-  {{ member.education5short }}</br>
-  {% endif %}
-
-  {% if member.number_educ == 6 %}
-  {{ member.education1short }} </br>
-  {{ member.education2short }} </br>
-  {{ member.education3short }} </br>
-  {{ member.education4short }} </br>
-  {{ member.education5short }} </br>
-  {{ member.education6short }} </br>
-  {% endif %}
+  {% for i in (1..member.number_educ) %}
+    {% assign key = "education" | append: i | append: "short" %}
+    {% assign key_zh = key | append: "_zh" %}
+    <span lang="en" class="lang-en">{{ member[key] }}</span><span lang="zh-CN" class="lang-zh">{{ member[key_zh] | default: member[key] }}</span><br>
+  {% endfor %}
   </div>
 </div>
 
@@ -56,9 +23,9 @@
 </div>
 
 <div class="well" style="padding: 0px">
-<h4 style="padding-left: 10px">Last Updated on:</h4>
+<h4 style="padding-left: 10px"><span lang="en" class="lang-en">Last Updated on:</span><span lang="zh-CN" class="lang-zh">最后更新</span></h4>
   <div style="display: block; border-top: 1px solid rgba(145,165,180,.6); padding: 10px">
-    {{ site.time | date: '%B %d, %Y' }}. Nanjing
+    <span lang="en" class="lang-en">{{ site.time | date: '%B %d, %Y' }}. Nanjing</span><span lang="zh-CN" class="lang-zh">{{ site.time | date: '%Y年%m月%d日' }} · 南京</span>
   </div>
 </div>
 

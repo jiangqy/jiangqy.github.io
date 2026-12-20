@@ -5,7 +5,7 @@ sitemap: false
 permalink: /about/
 ---
 
-# About 
+# <span lang="en" class="lang-en">About</span><span lang="zh-CN" class="lang-zh">个人简介</span> {#about} 
 
 <!-- ## Biography
 
@@ -23,41 +23,41 @@ After work, I prefer to play basketball. In 2015, I won third place in the Spot 
 
 I am also interesting in history.  -->
 
-## Internship Experience
+## <span lang="en" class="lang-en">Internship Experience</span><span lang="zh-CN" class="lang-zh">实习经历</span> {#internship-experience}
 <div class="rowl1" style="padding-top: 10px;">
-1. ByteDance AI Lab (November, 2018~April,2019).
+1. <span lang="en" class="lang-en">ByteDance AI Lab (November, 2018~April,2019).</span><span lang="zh-CN" class="lang-zh">字节跳动 AI Lab，2018 年 11 月至 2019 年 4 月。</span>
 </div>
 
-## Work Experience   
+## <span lang="en" class="lang-en">Work Experience</span><span lang="zh-CN" class="lang-zh">工作经历</span> {#work-experience}   
 <div class="rowl1" style="padding-top: 10px;">
 
-1. Huawei. September, 2020~June,2024.
-2. Nanjing University of Science and Technology. July, 2024~Now.
+1. <span lang="en" class="lang-en">Huawei. September, 2020~June,2024.</span><span lang="zh-CN" class="lang-zh">华为，2020 年 9 月至 2024 年 6 月。</span>
+2. <span lang="en" class="lang-en">Nanjing University of Science and Technology. July, 2024~Now.</span><span lang="zh-CN" class="lang-zh">南京理工大学，2024 年 7 月至今。</span>
 
 </div>
 
-## Professional Service   
+## <span lang="en" class="lang-en">Professional Service</span><span lang="zh-CN" class="lang-zh">学术服务</span> {#professional-service}   
 <div class="rowl1" style="padding-top: 10px;">
 
-1. IEEE, Transactions on Pattern Analysis and Machine Intelligence, <i>TPAMI</i>. Journal Reviewer.
-2. IEEE, Transactions on Neural Networks and Learning System, <i>TNNLS</i>. Journal Reviewer.
-3. IEEE, Transactions on Image Processing, <i>TIP</i>. Journal Reviewer.
-4. IEEE, Transactions on Signal Processing, <i>TSP</i>. Journal Reviewer.
-5. IEEE, Transactions on Multimedia, <i>TMM</i>. Journal Reviewer.
-6. Frontiers of Computer Science, <i>FCS</i>. Journal Reviewer.
-7. Pattern Recognition. Journal Reviewer.
-8. ICLR, NeurIPS, ICML, CVPR, AAAI, ACMMM, IJCAI, ECCV, AISTATS, ACCV. Conference Reviewer.
-9. AAAI-2019, AAAI-2020, AAAI-2025, AAAI-2026. PC member.
+1. IEEE, Transactions on Pattern Analysis and Machine Intelligence, <i>TPAMI</i>. <span lang="en" class="lang-en">Journal Reviewer.</span><span lang="zh-CN" class="lang-zh">期刊审稿人。</span>
+2. IEEE, Transactions on Neural Networks and Learning System, <i>TNNLS</i>. <span lang="en" class="lang-en">Journal Reviewer.</span><span lang="zh-CN" class="lang-zh">期刊审稿人。</span>
+3. IEEE, Transactions on Image Processing, <i>TIP</i>. <span lang="en" class="lang-en">Journal Reviewer.</span><span lang="zh-CN" class="lang-zh">期刊审稿人。</span>
+4. IEEE, Transactions on Signal Processing, <i>TSP</i>. <span lang="en" class="lang-en">Journal Reviewer.</span><span lang="zh-CN" class="lang-zh">期刊审稿人。</span>
+5. IEEE, Transactions on Multimedia, <i>TMM</i>. <span lang="en" class="lang-en">Journal Reviewer.</span><span lang="zh-CN" class="lang-zh">期刊审稿人。</span>
+6. Frontiers of Computer Science, <i>FCS</i>. <span lang="en" class="lang-en">Journal Reviewer.</span><span lang="zh-CN" class="lang-zh">期刊审稿人。</span>
+7. Pattern Recognition. <span lang="en" class="lang-en">Journal Reviewer.</span><span lang="zh-CN" class="lang-zh">期刊审稿人。</span>
+8. ICLR, NeurIPS, ICML, CVPR, AAAI, ACMMM, IJCAI, ECCV, AISTATS, ACCV. <span lang="en" class="lang-en">Conference Reviewer.</span><span lang="zh-CN" class="lang-zh">会议审稿人。</span>
+9. AAAI-2019, AAAI-2020, AAAI-2025, AAAI-2026. <span lang="en" class="lang-en">PC member.</span><span lang="zh-CN" class="lang-zh">程序委员会委员。</span>
 
 </div>
 
 
 {% if site.data.awards %}
-## Awards
+## <span lang="en" class="lang-en">Awards</span><span lang="zh-CN" class="lang-zh">荣誉奖励</span> {#awards}
 <div class="rowl1" style="padding-top: 10px;">
 
 {% for award in site.data.awards %}
-{{ forloop.index }}. {{ award.name }}{% if award.name_url %}{% endif %} {% if award.organisation %}. {% if award.organisation_url %}<a href="{{ award.organisation_url }}" target="_blank">{% endif %} {{ award.organisation }}{% if award.organisation_url %}</a>{% endif %}{% endif %}{% if award.subtitle %}: {{ award.subtitle }}{% endif %} ({{ award.year }}).
+{{ forloop.index }}. <span lang="en" class="lang-en">{{ award.name }}</span><span lang="zh-CN" class="lang-zh">{{ award.zh | default: award.name }}</span>{% if award.name_url %}{% endif %} {% if award.organisation %}. {% if award.organisation_url %}<a href="{{ award.organisation_url }}" target="_blank">{% endif %} {{ award.organisation }}{% if award.organisation_url %}</a>{% endif %}{% endif %}{% if award.subtitle %}: {{ award.subtitle }}{% endif %} ({{ award.year }}).
 {% endfor %}
 </div>
 {% endif %}

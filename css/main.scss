@@ -603,7 +603,7 @@ a:focus {
 }
 
 /* Theme switch button */
-#theme-toggle {
+#theme-toggle, #language-toggle {
   background: transparent;
   color: var(--nav-text);
   border: 1px solid currentColor;
@@ -614,11 +614,19 @@ a:focus {
   cursor: pointer;
 }
 
-#theme-toggle:hover {
+#theme-toggle:hover, #language-toggle:hover {
   color: var(--nav-hover);
 }
 
-#theme-toggle:focus-visible {
+#theme-toggle:focus-visible, #language-toggle:focus-visible {
   outline: 2px solid var(--nav-hover);
   outline-offset: 3px;
+}
+
+html:not([lang="zh-CN"]) .lang-zh,
+html[lang="zh-CN"] .lang-en { display: none !important; }
+html[lang="zh-CN"] #homeid p { line-height: 1.85; }
+@media (min-width: 768px) and (max-width: 1050px) {
+  .navbar .navbar-nav > li > a { padding-left: 6px; padding-right: 6px; }
+  .navbar #language-toggle, .navbar #theme-toggle { margin-left: 5px; padding: 3px 6px; }
 }

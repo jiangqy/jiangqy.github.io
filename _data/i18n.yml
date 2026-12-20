@@ -1,0 +1,7 @@
+home: {en: Home, zh: 首页}
+about: {en: About, zh: 个人简介}
+course: {en: Course, zh: 课程教学}
+publications: {en: Publications, zh: 学术论文}
+project: {en: Project, zh: 科研项目}
+notes: {en: Notes, zh: 学习笔记}
+gallery: {en: Gallery, zh: 相册}

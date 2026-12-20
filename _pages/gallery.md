@@ -6,12 +6,12 @@ permalink: /gallery/
 usemathjax : true
 ---
 
-# Photo Gallery
+# <span lang="en" class="lang-en">Photo Gallery</span><span lang="zh-CN" class="lang-zh">相册</span>
 
-### 南京理工大学 • 计算机科学与工程学院
+### <span lang="en" class="lang-en">NJUST · School of Computer Science and Engineering</span><span lang="zh-CN" class="lang-zh">南京理工大学 • 计算机科学与工程学院</span>
 
 
-* 2025年4月，2025届硕士毕业生合影，恭喜舟阳、宏鹏、文涓等同学！
+* <span lang="en" class="lang-en">April 2025 · Congratulations to Zhouyang, Hongpeng, Wenjuan and all our graduating master’s students!</span><span lang="zh-CN" class="lang-zh">2025年4月，2025届硕士毕业生合影，恭喜舟阳、宏鹏、文涓等同学！</span>
 
 <div style="text-align: center;">
 <p float="left">
@@ -19,10 +19,10 @@ usemathjax : true
 </p>
 </div>
 
-### VALSE-2025 • 珠海
+### <span lang="en" class="lang-en">VALSE 2025 · Zhuhai</span><span lang="zh-CN" class="lang-zh">VALSE-2025 • 珠海</span>
 
 
-* 2025年6月，VALSE • 视觉与学习青年学者研讨会
+* <span lang="en" class="lang-en">June 2025 · VALSE workshop on vision and learning</span><span lang="zh-CN" class="lang-zh">2025年6月，VALSE • 视觉与学习青年学者研讨会</span>
 
 <div style="text-align: center;">
 <p float="left">
@@ -30,10 +30,10 @@ usemathjax : true
 </p>
 </div>
 
-### IJCAI-2025 • 广州
+### <span lang="en" class="lang-en">IJCAI 2025 · Guangzhou</span><span lang="zh-CN" class="lang-zh">IJCAI-2025 • 广州</span>
 
 
-* 2025年8月，IJCAI • 广州
+* <span lang="en" class="lang-en">August 2025 · IJCAI in Guangzhou</span><span lang="zh-CN" class="lang-zh">2025年8月，IJCAI • 广州</span>
 
 <div style="text-align: center;">
 <p float="left">

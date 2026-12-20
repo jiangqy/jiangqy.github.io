@@ -11,24 +11,27 @@
 			</button>
 
 			<a class="navbar-brand" href="{{ site.url }}{{ site.baseurl }}/">
-				{{ site.title | escape }}
+				<span lang="en" class="lang-en">{{ site.title | escape }}</span><span lang="zh-CN" class="lang-zh">蒋庆远</span>
 			</a>
 		</div>
 
 		<div class="collapse navbar-collapse" id="navbar-collapse-1">
 			<ul class="nav navbar-nav navbar-right">
 				<li>
-					<a href="{{ site.url }}{{ site.baseurl }}/">Home</a>
+					<a href="{{ site.url }}{{ site.baseurl }}/"><span lang="en" class="lang-en">{{ site.data.i18n.home.en }}</span><span lang="zh-CN" class="lang-zh">{{ site.data.i18n.home.zh }}</span></a>
 				</li>
 
-				{% for page in site.nav_pages %}
+				{% for item in site.nav_pages %}
 				<li>
-					<a href="{{ site.url }}{{ site.baseurl }}/{{ page.name }}">
-						{{ page.name | capitalize }}
+					<a href="{{ site.url }}{{ site.baseurl }}/{{ item.name }}">
+						<span lang="en" class="lang-en">{{ site.data.i18n[item.name].en | default: item.name | capitalize }}</span><span lang="zh-CN" class="lang-zh">{{ site.data.i18n[item.name].zh | default: item.name }}</span>
 					</a>
 				</li>
 				{% endfor %}
 
+				<li>
+					<button type="button" id="language-toggle" hidden>中文</button>
+				</li>
 				<li>
 					<button type="button" id="theme-toggle" aria-label="Switch theme">
 						Switch theme
@@ -46,13 +49,16 @@
 
 		function updateButton() {
 			var dark = root.getAttribute('data-theme') !== 'light';
+			var zh = root.lang === 'zh-CN';
 			var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
 
-			button.textContent = dark ? '☀ Light' : '☾ Dark';
+			if (zh) label = dark ? '切换到浅色模式' : '切换到深色模式';
+			button.textContent = zh ? (dark ? '☀ 浅色' : '☾ 深色') : (dark ? '☀ Light' : '☾ Dark');
 			button.setAttribute('aria-label', label);
 			button.title = label;
 		}
 
+		document.addEventListener('languagechange', updateButton);
 		button.addEventListener('click', function () {
 			var next = root.getAttribute('data-theme') === 'light'
 				? 'dark'
@@ -71,4 +77,4 @@
 
 		updateButton();
 	}());
-</script>
+</script><script defer src="{{ '/js/language.js' | relative_url }}"></script>

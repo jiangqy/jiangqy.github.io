@@ -1,34 +1,41 @@
 - name: Consumer Cloud Service President's Award
+  zh: 消费者云服务总裁奖
   organisation: Huawei
   organisation_url: https://www.huawei.com/cn/
   year: 2021
 
 - name: Excellent Doctoral Dissertation of JSAI
+  zh: 江苏省人工智能学会优秀博士学位论文奖
   organisation: JiangSu Association of Artificial Intelligence
   organisation_url: http://www.jsai.org.cn/
   year: Dec, 2021
 
 - name: Top Minds Project
+  zh: 天才少年计划
   organisation: Huawei
   organisation_url: https://career.huawei.com/reccampportal/portal5/topminds.html
   year: Step, 2020
 
 - name: National Graduate Scholarship for Ph.D. student
+  zh: 博士研究生国家奖学金
   organisation: Nanjing University
   organisation_url: https://www.nju.edu.cn/
   year: Oct, 2018
 
 - name: National Graduate Scholarship for Master student
+  zh: 硕士研究生国家奖学金
   organisation: Nanjing University
   organisation_url: https://www.nju.edu.cn/
   year: Oct, 2015
 
 - name: Third place in the Spot Shooting Competition of NJUCS Fun Sports Day
+  zh: 南京大学计算机系趣味运动会定点投篮第三名
   organisation: Department of Computer Science and Technology, Nanjing University
   organisation_url: https://cs.nju.edu.cn/
   year: 2015
 
 - name: Excellent Project Completion in the National Undergraduate Innovation Program
+  zh: 国家级大学生创新训练计划优秀结题项目
   organisation: Nanjing University
   organisation_url: https://www.nju.edu.cn/
   year: June, 2014.

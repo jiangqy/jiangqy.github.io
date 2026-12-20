@@ -7,7 +7,7 @@ permalink: /course/
 
 
 
-### 研究生课程
+### <span lang="en" class="lang-en">Graduate Courses</span><span lang="zh-CN" class="lang-zh">研究生课程</span>
 <!-- <div class="well-sm publication-entry">
 <ul class="flex-container">
 <li class="flex-item1">
@@ -28,8 +28,8 @@ permalink: /course/
 </li>
 <li class="flex-item2">
   <!-- <a href="03.Advanced_Machine_Learning" target="_blank"><strong>Advanced Machine Learning</strong></a> -->
-  <strong>Advanced Machine Learning</strong>
-  <br/>Fall, 2026.
+  <strong><span lang="en" class="lang-en">Advanced Machine Learning</span><span lang="zh-CN" class="lang-zh">高级机器学习</span></strong>
+  <br/><span lang="en" class="lang-en">Fall, 2026.</span><span lang="zh-CN" class="lang-zh">2026 年秋季</span>
   <br/>
 </li>
 </ul>
@@ -42,15 +42,15 @@ permalink: /course/
 </li>
 <li class="flex-item2">
   <!-- <a href="03.Advanced_Machine_Learning" target="_blank"><strong>Advanced Machine Learning</strong></a> -->
-  <strong>新一代人工智能与应用</strong>
-<br>2026~2027学年，秋季
-<br>课程主页：<a href="https://mooc1.chaoxing.com/course-ans/courseportal/portal/xVMgmQALb_g53rN-xrz0rg==" target="_blank" style="color: white;">链接</a>
+  <strong><span lang="en" class="lang-en">Next-Generation Artificial Intelligence and Applications</span><span lang="zh-CN" class="lang-zh">新一代人工智能与应用</span></strong>
+<br><span lang="en" class="lang-en">Fall 2026</span><span lang="zh-CN" class="lang-zh">2026~2027学年，秋季</span>
+<br><span lang="en" class="lang-en">Course website: </span><span lang="zh-CN" class="lang-zh">课程主页：</span><a href="https://mooc1.chaoxing.com/course-ans/courseportal/portal/xVMgmQALb_g53rN-xrz0rg==" target="_blank" style="color: white;"><span lang="en" class="lang-en">Link</span><span lang="zh-CN" class="lang-zh">链接</span></a>
 </li>
 </ul>
 </div>
 
 
-### 本科生课程
+### <span lang="en" class="lang-en">Undergraduate Courses</span><span lang="zh-CN" class="lang-zh">本科生课程</span>
 <div class="well-sm publication-entry">
 <ul class="flex-container">
 <li class="flex-item1">
@@ -58,9 +58,9 @@ permalink: /course/
 </li>
 <li class="flex-item2">
   <!-- <a href="03.Advanced_Machine_Learning" target="_blank"><strong>Advanced Machine Learning</strong></a> -->
-  <strong>人工智能导论</strong>
-<br>2026~2027学年，秋季
-<br>课程主页：<a href="https://www.xueyinonline.com/detail/263603928" target="_blank" style="color: white;">链接</a>
+  <strong><span lang="en" class="lang-en">Introduction to Artificial Intelligence</span><span lang="zh-CN" class="lang-zh">人工智能导论</span></strong>
+<br><span lang="en" class="lang-en">Fall 2026</span><span lang="zh-CN" class="lang-zh">2026~2027学年，秋季</span>
+<br><span lang="en" class="lang-en">Course website: </span><span lang="zh-CN" class="lang-zh">课程主页：</span><a href="https://www.xueyinonline.com/detail/263603928" target="_blank" style="color: white;"><span lang="en" class="lang-en">Link</span><span lang="zh-CN" class="lang-zh">链接</span></a>
 </li>
 </ul>
 </div>

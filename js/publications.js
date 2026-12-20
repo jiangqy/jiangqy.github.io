@@ -15,7 +15,7 @@
       if (!paper.hidden) count++;
     }
     filters.querySelector('[role="status"]').textContent =
-      count ? '' : 'No matching publications.';
+      count ? '' : (document.documentElement.lang === 'zh-CN' ? '没有匹配的论文。' : 'No matching publications.');
   }
 
   for (const group of filters.querySelectorAll('[data-key]')) {
@@ -31,6 +31,15 @@
     }
   }
   search.addEventListener('input', update);
+  const placeholder = search.placeholder;
+  function localize() {
+    const zh = document.documentElement.lang === 'zh-CN';
+    search.placeholder = zh ? '标题、作者、会议、期刊或年份…' : placeholder;
+    filters.querySelector('[data-key="type"]').setAttribute('aria-label', zh ? '类型' : 'Type');
+    filters.querySelector('[data-key="topic"]').setAttribute('aria-label', zh ? '研究方向' : 'Topic');
+    update();
+  }
+  document.addEventListener('languagechange', localize);
+  localize();
   filters.hidden = false;
-  update();
 })();

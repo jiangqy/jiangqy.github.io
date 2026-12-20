@@ -5,9 +5,9 @@ sitemap: false
 permalink: /notes/
 ---
 
-# Notes
+# <span lang="en" class="lang-en">Notes</span><span lang="zh-CN" class="lang-zh">学习笔记</span> {#notes}
 
-## Talks
+## <span lang="en" class="lang-en">Talks</span><span lang="zh-CN" class="lang-zh">学术报告</span> {#talks}
 {% for note in site.notes %}
 {% if note.type=="talk"%}
   <div class="well-sm publication-entry">
@@ -28,7 +28,7 @@ permalink: /notes/
 {% endfor %}
 
 
-## Tools for Research
+## <span lang="en" class="lang-en">Tools for Research</span><span lang="zh-CN" class="lang-zh">科研工具</span> {#tools-for-research}
 {% for note in site.notes %}
 {% if note.type=="tool"%}
   <div class="well-sm publication-entry">
