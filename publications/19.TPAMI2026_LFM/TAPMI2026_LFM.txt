@@ -1,0 +1,15 @@
+@article{LFM:journals/pami/YangWJZX26,
+  author       = {Yang Yang and
+                  Fengqiang Wan and
+                  Qing{-}Yuan Jiang and
+                  Tianxi Zhu and
+                  Yi Xu},
+  title        = {Understanding Multimodal Learning From Modality Fusion and Alignment
+                  Perspectives},
+  journal      = {TPAMI},
+  volume       = {48},
+  number       = {12},
+  pages        = {17333--17346},
+  year         = {2026},
+  doi          = {10.1109/TPAMI.2026.3729627},
+}

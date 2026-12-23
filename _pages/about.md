@@ -48,7 +48,7 @@ I am also interesting in history.  -->
 7. Pattern Recognition. <span lang="en" class="lang-en">Journal Reviewer.</span><span lang="zh-CN" class="lang-zh">期刊审稿人。</span>
 8. ICLR, NeurIPS, ICML, CVPR, AAAI, ACMMM, IJCAI, ECCV, AISTATS, ACCV. <span lang="en" class="lang-en">Conference Reviewer.</span><span lang="zh-CN" class="lang-zh">会议审稿人。</span>
 9. AAAI-2019, AAAI-2020, AAAI-2025, AAAI-2026. <span lang="en" class="lang-en">PC member.</span><span lang="zh-CN" class="lang-zh">程序委员会委员。</span>
-
+10. <span lang="en" class="lang-en">Journal of Electronics & Information Technology, Guest Editor.</span><span lang="zh-CN" class="lang-zh">电子与信息学报，客座编辑。</span>
 </div>
 
 
