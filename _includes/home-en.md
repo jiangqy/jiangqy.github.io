@@ -1,4 +1,4 @@
-#### Biography {#bio-en}
+#### **Biography** {#bio-en}
 Welcome to my personal homepage! 
 
 My name is Qing-Yuan Jiang (蒋庆远 in Chinese). I am an Associate Professor at <a href="https://cs.njust.edu.cn/" target="_blank">the School of Compute Science and Engineering</a>, <a href="https://www.njust.edu.cn/" target="_blank">Nanjing University of Science and Technology</a>. I am a member of <a href="http://www.njustkmg.cn/" target="_blank">the Knowledge Mining Group</a> leading by Prof. Yang Yang. 
@@ -7,7 +7,7 @@ I received my B.Sc. degree from the <a href="https://cs.nju.edu.cn/" _target="_b
 
 In 2024, I joined <a href="https://cs.njust.edu.cn/" target="_blank">the School of Compute Science and Engineering</a>, <a href="https://www.njust.edu.cn/" target="_blank">Nanjing University of Science and Technology</a>, as an associate professor. 
 
-#### Research Interests {#research-en}
+#### **Research Interests** {#research-en}
 
 - Multimodal Learning
 - Multimodal Large Language Models
@@ -15,7 +15,7 @@ In 2024, I joined <a href="https://cs.njust.edu.cn/" target="_blank">the School 
 - Information Retrieval
 {: .research-topics}
 
-#### Join Us {#join-en}
+#### **Join Us** {#join-en}
 
 > [Our group](http://www.njustkmg.cn/) welcomes applications from prospective postdocs, Ph.D. students, and master’s students. Undergraduates are welcome to join us for research training or a thesis project.
 >
