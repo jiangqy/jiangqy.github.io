@@ -17,7 +17,7 @@ code {padding: 6px 8px; font-size: 95%;}
 
 
 
-### <em><span lang="en" class="lang-en">News</span><span lang="zh-CN" class="lang-zh">最新动态</span></em> {#news}
+#### <em><span lang="en" class="lang-en">News</span><span lang="zh-CN" class="lang-zh">最新动态</span></em> {#news}
 {% for item in site.data.news -%}
 - <span lang="en" class="lang-en"><em>{{ item.en }}</em></span><span lang="zh-CN" class="lang-zh">{{ item.zh | default: item.en }}</span>
 {% endfor %}
