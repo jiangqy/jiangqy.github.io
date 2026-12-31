@@ -630,3 +630,28 @@ html[lang="zh-CN"] #homeid p { line-height: 1.85; }
   .navbar .navbar-nav > li > a { padding-left: 6px; padding-right: 6px; }
   .navbar #language-toggle, .navbar #theme-toggle { margin-left: 5px; padding: 3px 6px; }
 }
+
+#homeid .research-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 3px 9px;
+    border-radius: 5px;
+    background: rgba(60, 145, 215, .12);
+    font-size: .95em;
+  }
+}
+
+#homeid .join-group {
+  border-left: 3px solid var(--link-color);
+  background: rgba(60, 145, 215, .07);
+  padding: 10px 14px;
+  font-size: inherit;
+  color: inherit;
+
+  p:last-child { margin-bottom: 0; }
+}
