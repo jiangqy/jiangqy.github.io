@@ -1,0 +1,7 @@
+@inproceedings{MDCEE:conf/nips/HanJ26,
+  title        = {Memory-Driven Contrastive Embedding Enhancement for Fine-Grained Open-Set Semi-Supervised Learning},
+  author       = {Han, Yinan and 
+                  Jiang, Qing-Yuan},
+  booktitle    = {NeurIPS},
+  year         = {2026}
+}
